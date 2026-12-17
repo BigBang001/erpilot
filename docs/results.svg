@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="640" height="300" fill="#ffffff"/>
+<text x="16" y="26" font-size="15" font-weight="600" fill="#191919">Wrong answers out of 228 (76 questions × 3 runs)</text>
+<rect x="16" y="38" width="10" height="10" rx="2" fill="#f47230"/><text x="31" y="47" font-size="12" fill="#666666">no business rules</text>
+<rect x="140" y="38" width="10" height="10" rx="2" fill="#257de0"/><text x="155" y="47" font-size="12" fill="#666666">with the business rules</text>
+<line x1="150.0" y1="64" x2="150.0" y2="266" stroke="#e6e6e6" stroke-width="1"/>
+<text x="150.0" y="282" font-size="11" fill="#666666" text-anchor="middle">0</text>
+<line x1="300.0" y1="64" x2="300.0" y2="266" stroke="#e6e6e6" stroke-width="1"/>
+<text x="300.0" y="282" font-size="11" fill="#666666" text-anchor="middle">10</text>
+<line x1="450.0" y1="64" x2="450.0" y2="266" stroke="#e6e6e6" stroke-width="1"/>
+<text x="450.0" y="282" font-size="11" fill="#666666" text-anchor="middle">20</text>
+<line x1="600.0" y1="64" x2="600.0" y2="266" stroke="#e6e6e6" stroke-width="1"/>
+<text x="600.0" y="282" font-size="11" fill="#666666" text-anchor="middle">30</text>
+<text x="140" y="85.0" font-size="13" fill="#191919" text-anchor="end">Basic</text>
+<path d="M150,70 h371.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-371.0 z" fill="#f47230"/>
+<text x="531.0" y="85.0" font-size="12" fill="#191919">25</text>
+<text x="140" y="119.0" font-size="13" fill="#191919" text-anchor="end">DBHub</text>
+<path d="M150,104 h266.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-266.0 z" fill="#f47230"/>
+<text x="426.0" y="119.0" font-size="12" fill="#191919">18</text>
+<text x="140" y="153.0" font-size="13" fill="#191919" text-anchor="end">MotherDuck</text>
+<path d="M150,138 h266.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-266.0 z" fill="#f47230"/>
+<text x="426.0" y="153.0" font-size="12" fill="#191919">18</text>
+<text x="140" y="187.0" font-size="13" fill="#191919" text-anchor="end">Basic + rules</text>
+<path d="M150,172 h131.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-131.0 z" fill="#257de0"/>
+<text x="291.0" y="187.0" font-size="12" fill="#191919">9</text>
+<text x="140" y="221.0" font-size="13" fill="#191919" text-anchor="end">DBHub + rules</text>
+<path d="M150,206 h41.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-41.0 z" fill="#257de0"/>
+<text x="201.0" y="221.0" font-size="12" fill="#191919">3</text>
+<text x="140" y="255.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600">ERPilot</text>
+<line x1="150" y1="240" x2="150" y2="262" stroke="#257de0" stroke-width="2"/>
+<text x="156.0" y="255.0" font-size="12" fill="#191919">0</text>
+<line x1="150" y1="64" x2="150" y2="266" stroke="#b3b3b3" stroke-width="1"/>
+</svg>

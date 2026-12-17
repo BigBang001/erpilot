@@ -1,0 +1,11 @@
+{
+ "id": "w01",
+ "tools": "basic",
+ "run": 1,
+ "model": "haiku",
+ "error": false,
+ "reply": "**Short answer:** Sales have dropped sharply in 2026, and cancellations are part of the problem. The data doesn't record why deals fall through, so the causes below are inferences.\n\n**What's happening**\n- **Fewer bookings:** 52 bookings dated 2026 year-to-date, versus 99 for all of 2025. That's roughly 4.7 a month, down from about 8.3.\n- **More cancellations:** 8 of the 52 (15%) are cancelled, versus 6 of 99 (6%) in 2025.\n- **Concentration:** New York has 3 of the 8 cancellations, Austin 2, and Seattle, Pune and Dubai 1 each. Two New York sales staff (EMP-0009 and EMP-0012) account for 3 of them.\n- **Recent slowdown:** Only 2 bookings were made in September and 1 in October, and none were recorded in late November.\n- **Stalled deals:** 35 bookings from 2026 are still \"Open,\" some dating back to January, so cash and progress may be stuck.\n\n**Likely reasons (unverified)**\n- Buyers may be backing out after paying small advances. Several cancelled deals had advances under 15% of the price.\n- Sales may be concentrated in a few branches and reps, so losing one team shows up quickly.\n- Inventory is not obviously the bottleneck: 161 of 421 units (38%) are still available.\n\n**Next steps:** Pull the cancellation reasons from the sales team, and check the payment schedules for overdue advances on the open bookings.",
+ "turns": 20,
+ "cost_usd": 0.00637368,
+ "seconds": 33.9
+}

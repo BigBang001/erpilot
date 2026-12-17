@@ -1,0 +1,4 @@
+duckdb==2.0.1
+Faker==40.69.0
+fastmcp==4.2.9
+pytest==9.2.0

@@ -1,0 +1,11 @@
+{
+ "id": "w01",
+ "tools": "erpilot",
+ "run": 2,
+ "model": "haiku",
+ "error": false,
+ "reply": "**Short answer:** Live bookings have dropped sharply since spring, and the data points to delayed handovers and unpaid instalments as the likeliest drags. The data can't show what caused the drop in new sales itself.\n\n**What's happening**\n- **Bookings are falling.** Live (non-cancelled) bookings were 8 in May 2026 ($3.5M USD-equivalent), then 2 in June, 6 in July, 2 in August, 1 in September, 1 in October and 1 in November ($0.4M). Cancellations are a small share overall (about 8 of 60 in 2026), but 2 of the 4 August bookings were cancelled.\n- **Overdue instalments are large and old.** Due but unpaid amounts on open bookings, in local currency: Bengaluru \u20b935.0M (avg. 691 days overdue), Pune \u20b923.5M (549 days), Dubai AED 4.9M (518 days), London \u00a32.0M (575 days), Manchester \u00a32.1M (248 days), New York $2.2M (166 days).\n- **Handovers are stalled.** Many \"Handover\" stages are past target and still in progress: London 14 of 14, Bengaluru 12 of 12, Pune 12 of 12, Berlin 10 of 12, Dubai 11 of 13.\n- **Collections have dried up in some branches.** Pune's receipts fell from about $17K in June to about $1K in November. Bengaluru has almost none. New York, Austin and Seattle are still collecting regularly.\n- **Transfers are stuck.** Nine fund transfers are still in transit, some since October 2025, including \u20b912M from Bengaluru to Pune since May.\n\n**Likely reasons (inferred, not proven)**\n1. Unfinished handovers make buyers reluctant to pay the final instalments, which ties up cash and may discourage new buyers.\n2. Branches with stalled handovers and old overdue balances (Pune, Bengaluru, London, Dubai) are where collections have weakened.\n3. The sales team itself looks intact: all sales people on recent bookings are active, so staffing doesn't explain it.\n\n**Caveats:** Booking counts are small (1\u201310 per month per branch), so monthly swings are noisy. Overdue totals are in local currency and I did not convert them to USD. I used today as 2026-12-01 per the schema, though one system note says 2026-12-15.",
+ "turns": 11,
+ "cost_usd": 0.004310410000000001,
+ "seconds": 31.6
+}

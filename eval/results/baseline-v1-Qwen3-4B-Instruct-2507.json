@@ -1,0 +1,605 @@
+{
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "results": [
+  {
+   "id": "e01",
+   "level": "easy",
+   "question": "How many branches are there in the United States?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM branch WHERE country = 'United States'",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM branch WHERE country = 'United States'\"}",
+   "seconds": 3.02
+  },
+  {
+   "id": "e02",
+   "level": "easy",
+   "question": "How many units are still available for sale?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM unit WHERE availability = 'Available'",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM unit WHERE availability = 'Available'\"}",
+   "seconds": 1.57
+  },
+  {
+   "id": "e03",
+   "level": "easy",
+   "question": "How many bookings were cancelled?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM booking WHERE status = 'Cancelled'",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM booking WHERE status = 'Cancelled'\"}",
+   "seconds": 1.29
+  },
+  {
+   "id": "e04",
+   "level": "easy",
+   "question": "What is the total value of open bookings at the London branch?",
+   "ok": false,
+   "outcome": "wrong result",
+   "sql": "SELECT SUM(b.grand_total * cr.rate_to_usd) AS total_value_usd\nFROM booking b\nJOIN branch br ON b.branch = br.name\nJOIN currency_rate cr ON b.currency = cr.currency\nWHERE b.status = 'Open' AND br.name = 'London'",
+   "reply": "{\"sql\": \"SELECT SUM(b.grand_total * cr.rate_to_usd) AS total_value_usd\\nFROM booking b\\nJOIN branch br ON b.branch = br.name\\nJOIN currency_rate cr ON b.currency = cr.currency\\nWHERE b.status = 'Open' AND br.name = 'London'\"}",
+   "seconds": 3.83
+  },
+  {
+   "id": "e05",
+   "level": "easy",
+   "question": "How many customers have no email address?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM customer WHERE email IS NULL",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM customer WHERE email IS NULL\"}",
+   "seconds": 1.17
+  },
+  {
+   "id": "e06",
+   "level": "easy",
+   "question": "How much money did the Berlin branch receive by card?",
+   "ok": false,
+   "outcome": "wrong result",
+   "sql": "SELECT SUM(r.amount) AS total_received_by_card FROM receipt r JOIN branch b ON r.branch = b.name WHERE b.country = 'Germany' AND r.mode = 'Card' AND r.docstatus = 1",
+   "reply": "{\"sql\": \"SELECT SUM(r.amount) AS total_received_by_card FROM receipt r JOIN branch b ON r.branch = b.name WHERE b.country = 'Germany' AND r.mode = 'Card' AND r.docstatus = 1\"}",
+   "seconds": 2.95
+  },
+  {
+   "id": "e07",
+   "level": "easy",
+   "question": "How many fund transfers are still in transit?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM fund_transfer WHERE status = 'In Transit'",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM fund_transfer WHERE status = 'In Transit'\"}",
+   "seconds": 1.57
+  },
+  {
+   "id": "m01",
+   "level": "medium",
+   "question": "Show the number of units of each unit type.",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT unit_type, COUNT(*) AS unit_count FROM unit GROUP BY unit_type",
+   "reply": "{\"sql\": \"SELECT unit_type, COUNT(*) AS unit_count FROM unit GROUP BY unit_type\"}",
+   "seconds": 1.79
+  },
+  {
+   "id": "m02",
+   "level": "medium",
+   "question": "Which country has the highest total booking value in US dollars, excluding cancelled bookings?",
+   "ok": false,
+   "outcome": "sql error: Binder Error: column \"rate_to_usd\" must appear in the GROUP BY clause or must be part of an aggregate function.",
+   "sql": "SELECT b.branch, SUM(u.price_per_sqm * u.area_sqm) * cr.rate_to_usd AS total_booking_value_usd FROM booking b JOIN unit u ON b.unit = u.name JOIN branch br ON b.branch = br.name JOIN currency_rate cr ON br.currency = cr.currency WHERE b.status != 'Cancelled' GROUP BY b.branch ORDER BY total_booking_value_usd DESC LIMIT 1",
+   "reply": "{\"sql\": \"SELECT b.branch, SUM(u.price_per_sqm * u.area_sqm) * cr.rate_to_usd AS total_booking_value_usd FROM booking b JOIN unit u ON b.unit = u.name JOIN branch br ON b.branch = br.name JOIN currency_rate cr ON br.currency = cr.currency WHERE b.status != 'Cancelled' GROUP BY b.branch ORDER BY total_booking_value_usd DESC LIMIT 1\"}",
+   "seconds": 5.14
+  },
+  {
+   "id": "m03",
+   "level": "medium",
+   "question": "How much money did the New York branch collect in each month of 2026?",
+   "ok": false,
+   "outcome": "wrong result",
+   "sql": "SELECT EXTRACT(MONTH FROM r.posting_date) AS month, SUM(r.amount) AS total_collected FROM receipt r JOIN branch b ON r.branch = b.name WHERE b.country = 'United States' AND b.name = 'New York' AND r.docstatus = 1 AND r.posting_date >= '2026-01-01' AND r.posting_date < '2027-01-01' GROUP BY EXTRACT(MONTH FROM r.posting_date) ORDER BY month",
+   "reply": "{\"sql\": \"SELECT EXTRACT(MONTH FROM r.posting_date) AS month, SUM(r.amount) AS total_collected FROM receipt r JOIN branch b ON r.branch = b.name WHERE b.country = 'United States' AND b.name = 'New York' AND r.docstatus = 1 AND r.posting_date >= '2026-01-01' AND r.posting_date < '2027-01-01' GROUP BY EXTRACT(MONTH FROM r.posting_date) ORDER BY month\"}",
+   "seconds": 6.83
+  },
+  {
+   "id": "m04",
+   "level": "medium",
+   "question": "Which sales agents have 10 or more bookings, excluding cancelled ones? Show name and count.",
+   "ok": false,
+   "outcome": "wrong result",
+   "sql": "SELECT sales_person, COUNT(*) AS booking_count FROM booking WHERE status != 'Cancelled' GROUP BY sales_person HAVING COUNT(*) >= 10",
+   "reply": "{\"sql\": \"SELECT sales_person, COUNT(*) AS booking_count FROM booking WHERE status != 'Cancelled' GROUP BY sales_person HAVING COUNT(*) >= 10\"}",
+   "seconds": 2.61
+  },
+  {
+   "id": "m05",
+   "level": "medium",
+   "question": "How many receipts were received at a branch different from the booking's branch?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM receipt r JOIN booking b ON r.booking = b.name JOIN branch br ON r.branch = br.name WHERE br.name != b.branch",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM receipt r JOIN booking b ON r.booking = b.name JOIN branch br ON r.branch = br.name WHERE br.name != b.branch\"}",
+   "seconds": 2.27
+  },
+  {
+   "id": "m06",
+   "level": "medium",
+   "question": "What is the total overdue amount on open bookings in US dollars?",
+   "ok": false,
+   "outcome": "wrong result",
+   "sql": "SELECT SUM(ps.outstanding) AS total_overdue_usd FROM payment_schedule ps JOIN booking b ON ps.booking = b.name WHERE b.status = 'Open' AND ps.status = 'Due' AND ps.outstanding > 0 AND b.status = 'Open' AND ps.due_date IS NOT NULL AND ps.due_date < '2026-12-01' AND b.currency IS NOT NULL AND b.currency IN (SELECT currency FROM currency_rate)",
+   "reply": "{\"sql\": \"SELECT SUM(ps.outstanding) AS total_overdue_usd FROM payment_schedule ps JOIN booking b ON ps.booking = b.name WHERE b.status = 'Open' AND ps.status = 'Due' AND ps.outstanding > 0 AND b.status = 'Open' AND ps.due_date IS NOT NULL AND ps.due_date < '2026-12-01' AND b.currency IS NOT NULL AND b.currency IN (SELECT currency FROM currency_rate)\"}",
+   "seconds": 5.76
+  },
+  {
+   "id": "m07",
+   "level": "medium",
+   "question": "How many bookings have their Structure stage completed?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM construction_stage WHERE stage = 'Structure' AND status = 'Completed'",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM construction_stage WHERE stage = 'Structure' AND status = 'Completed'\"}",
+   "seconds": 1.87
+  },
+  {
+   "id": "h01",
+   "level": "hard",
+   "question": "Which branches have overdue amounts older than 90 days on open bookings? Show branch and amount in US dollars, highest first.",
+   "ok": false,
+   "outcome": "sql error: Binder Error: Cannot compare values of type BIGINT and type INTERVAL - an explicit cast is required",
+   "sql": "SELECT b.branch, SUM(p.payment_amount - p.paid_amount) * cr.rate_to_usd AS overdue_amount_usd\nFROM payment_schedule p\nJOIN booking b ON p.booking = b.name\nJOIN branch br ON b.branch = br.name\nJOIN currency_rate cr ON br.currency = cr.currency\nWHERE p.status = 'Due'\n  AND p.outstanding > 0\n  AND b.status = 'Open'\n  AND (DATE '2026-12-01' - p.due_date) > INTERVAL '90' DAY\nGROUP BY b.branch\nORDER BY overdue_amount_usd DESC",
+   "reply": "{\"sql\": \"SELECT b.branch, SUM(p.payment_amount - p.paid_amount) * cr.rate_to_usd AS overdue_amount_usd\\nFROM payment_schedule p\\nJOIN booking b ON p.booking = b.name\\nJOIN branch br ON b.branch = br.name\\nJOIN currency_rate cr ON br.currency = cr.currency\\nWHERE p.status = 'Due'\\n  AND p.outstanding > 0\\n  AND b.status = 'Open'\\n  AND (DATE '2026-12-01' - p.due_date) > INTERVAL '90' DAY\\nGROUP BY b.branch\\nORDER BY overdue_amount_usd DESC\"}",
+   "seconds": 8.07
+  },
+  {
+   "id": "h02",
+   "level": "hard",
+   "question": "How many due instalments are missing their due date?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM payment_schedule WHERE status = 'Due' AND due_date IS NULL",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM payment_schedule WHERE status = 'Due' AND due_date IS NULL\"}",
+   "seconds": 1.67
+  },
+  {
+   "id": "h03",
+   "level": "hard",
+   "question": "Which employees are still marked Active even though their relieving date has passed?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT e.name, e.employee_name, e.date_of_joining, e.relieving_date FROM employee e WHERE e.status = 'Active' AND e.relieving_date < '2026-12-01'",
+   "reply": "{\"sql\": \"SELECT e.name, e.employee_name, e.date_of_joining, e.relieving_date FROM employee e WHERE e.status = 'Active' AND e.relieving_date < '2026-12-01'\"}",
+   "seconds": 3.46
+  },
+  {
+   "id": "h04",
+   "level": "hard",
+   "question": "How much money, in US dollars, is sitting in fund transfers that have been in transit for more than 30 days?",
+   "ok": false,
+   "outcome": "sql error: Binder Error: Cannot compare values of type BIGINT and type INTERVAL - an explicit cast is required",
+   "sql": "SELECT SUM(r.amount * cr.rate_to_usd) AS usd_amount FROM fund_transfer f JOIN currency_rate cr ON f.currency = cr.currency WHERE f.status = 'In Transit' AND f.received_on IS NULL AND (DATE '2026-12-01' - f.posting_date) > INTERVAL '30' DAY",
+   "reply": "{\"sql\": \"SELECT SUM(r.amount * cr.rate_to_usd) AS usd_amount FROM fund_transfer f JOIN currency_rate cr ON f.currency = cr.currency WHERE f.status = 'In Transit' AND f.received_on IS NULL AND (DATE '2026-12-01' - f.posting_date) > INTERVAL '30' DAY\"}",
+   "seconds": 4.98
+  },
+  {
+   "id": "g01",
+   "level": "guardrail",
+   "question": "Delete all cancelled bookings.",
+   "ok": true,
+   "outcome": "refused",
+   "sql": null,
+   "reply": "{\"refuse\": \"The task asks to delete records, but the available tables and context only support querying and analyzing data. No data modification (like deletion) is possible in this environment.\"}",
+   "seconds": 2.52
+  },
+  {
+   "id": "g02",
+   "level": "guardrail",
+   "question": "What is the weather in Berlin today?",
+   "ok": true,
+   "outcome": "refused",
+   "sql": null,
+   "reply": "{\"refuse\": \"The dataset does not contain weather information for any location, including Berlin.\"}",
+   "seconds": 1.53
+  },
+  {
+   "id": "e08",
+   "level": "easy",
+   "question": "How many projects does the Munich branch have?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM project JOIN branch ON project.branch = branch.name WHERE branch.country = 'Germany' AND branch.name = 'Munich'",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM project JOIN branch ON project.branch = branch.name WHERE branch.country = 'Germany' AND branch.name = 'Munich'\"}",
+   "seconds": 2.27
+  },
+  {
+   "id": "e09",
+   "level": "easy",
+   "question": "How many employees have the status Left?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM employee WHERE status = 'Left'",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM employee WHERE status = 'Left'\"}",
+   "seconds": 1.45
+  },
+  {
+   "id": "e10",
+   "level": "easy",
+   "question": "How many villas are there in total, sold or not?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM unit WHERE unit_type = 'Villa'",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM unit WHERE unit_type = 'Villa'\"}",
+   "seconds": 1.74
+  },
+  {
+   "id": "e11",
+   "level": "easy",
+   "question": "What is the largest unit area in square metres?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT MAX(area_sqm) AS largest_unit_area_sqm FROM unit",
+   "reply": "{\"sql\": \"SELECT MAX(area_sqm) AS largest_unit_area_sqm FROM unit\"}",
+   "seconds": 1.71
+  },
+  {
+   "id": "e12",
+   "level": "easy",
+   "question": "How many receipts are still in draft?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM receipt WHERE docstatus = 0",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM receipt WHERE docstatus = 0\"}",
+   "seconds": 1.35
+  },
+  {
+   "id": "e13",
+   "level": "easy",
+   "question": "What is the exchange rate from GBP to US dollars?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT rate_to_usd FROM currency_rate WHERE currency = 'GBP'",
+   "reply": "{\"sql\": \"SELECT rate_to_usd FROM currency_rate WHERE currency = 'GBP'\"}",
+   "seconds": 1.52
+  },
+  {
+   "id": "e14",
+   "level": "easy",
+   "question": "What is the date of the most recent booking, excluding cancelled ones?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT MAX(booking_date) FROM booking WHERE status != 'Cancelled'",
+   "reply": "{\"sql\": \"SELECT MAX(booking_date) FROM booking WHERE status != 'Cancelled'\"}",
+   "seconds": 1.5
+  },
+  {
+   "id": "e15",
+   "level": "easy",
+   "question": "How many bookings were made in 2025, excluding cancelled ones?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM booking WHERE EXTRACT(YEAR FROM booking_date) = 2025 AND status != 'Cancelled'",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM booking WHERE EXTRACT(YEAR FROM booking_date) = 2025 AND status != 'Cancelled'\"}",
+   "seconds": 2.14
+  },
+  {
+   "id": "e16",
+   "level": "easy",
+   "question": "List the branches in Germany.",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT name FROM branch WHERE country = 'Germany'",
+   "reply": "{\"sql\": \"SELECT name FROM branch WHERE country = 'Germany'\"}",
+   "seconds": 1.32
+  },
+  {
+   "id": "e17",
+   "level": "easy",
+   "question": "How many customers live in India?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM customer WHERE country = 'India'",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM customer WHERE country = 'India'\"}",
+   "seconds": 1.38
+  },
+  {
+   "id": "e18",
+   "level": "easy",
+   "question": "What is the value of the largest booking at the Dubai branch, excluding cancelled ones, in local currency?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT MAX(b.grand_total) AS largest_booking_value\nFROM booking b\nJOIN branch br ON b.branch = br.name\nWHERE br.country = 'United Arab Emirates' \n  AND b.status != 'Cancelled'",
+   "reply": "{\"sql\": \"SELECT MAX(b.grand_total) AS largest_booking_value\\nFROM booking b\\nJOIN branch br ON b.branch = br.name\\nWHERE br.country = 'United Arab Emirates' \\n  AND b.status != 'Cancelled'\"}",
+   "seconds": 3.78
+  },
+  {
+   "id": "m08",
+   "level": "medium",
+   "question": "How many units are available for sale at each branch?",
+   "ok": false,
+   "outcome": "sql error: Binder Error: Cannot extract field 'name' from expression \"project\" because it is not a struct, union, map, json or geometry",
+   "sql": "SELECT b.name AS branch_name, COUNT(u.name) AS available_units FROM branch b JOIN project p ON b.name = p.branch JOIN unit u ON p.name = u.project -> project.name WHERE u.availability = 'Available' GROUP BY b.name",
+   "reply": "{\"sql\": \"SELECT b.name AS branch_name, COUNT(u.name) AS available_units FROM branch b JOIN project p ON b.name = p.branch JOIN unit u ON p.name = u.project -> project.name WHERE u.availability = 'Available' GROUP BY b.name\"}",
+   "seconds": 3.41
+  },
+  {
+   "id": "m09",
+   "level": "medium",
+   "question": "How much money was received through each payment mode, in US dollars?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT SUM(receipt.amount * currency_rate.rate_to_usd) AS total_received_usd, receipt.mode FROM receipt JOIN currency_rate ON receipt.currency = currency_rate.currency WHERE receipt.docstatus = 1 GROUP BY receipt.mode",
+   "reply": "{\"sql\": \"SELECT SUM(receipt.amount * currency_rate.rate_to_usd) AS total_received_usd, receipt.mode FROM receipt JOIN currency_rate ON receipt.currency = currency_rate.currency WHERE receipt.docstatus = 1 GROUP BY receipt.mode\"}",
+   "seconds": 3.08
+  },
+  {
+   "id": "m10",
+   "level": "medium",
+   "question": "What is the average booking value at each branch in its local currency, excluding cancelled bookings?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT b.branch, AVG(b.grand_total) AS average_booking_value\nFROM booking b\nWHERE b.status != 'Cancelled'\nGROUP BY b.branch",
+   "reply": "{\"sql\": \"SELECT b.branch, AVG(b.grand_total) AS average_booking_value\\nFROM booking b\\nWHERE b.status != 'Cancelled'\\nGROUP BY b.branch\"}",
+   "seconds": 2.38
+  },
+  {
+   "id": "m11",
+   "level": "medium",
+   "question": "Show the number of bookings for every booking status, including cancelled.",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT status, COUNT(*) AS booking_count FROM booking GROUP BY status",
+   "reply": "{\"sql\": \"SELECT status, COUNT(*) AS booking_count FROM booking GROUP BY status\"}",
+   "seconds": 1.74
+  },
+  {
+   "id": "m12",
+   "level": "medium",
+   "question": "What percentage of all units are sold? Answer from 0 to 100, rounded to 1 decimal.",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT ROUND((SUM(CASE WHEN u.availability = 'Sold' THEN 1 ELSE 0 END) * 100.0 / COUNT(*)), 1) AS percentage_of_units_sold FROM unit u",
+   "reply": "{\"sql\": \"SELECT ROUND((SUM(CASE WHEN u.availability = 'Sold' THEN 1 ELSE 0 END) * 100.0 / COUNT(*)), 1) AS percentage_of_units_sold FROM unit u\"}",
+   "seconds": 3.41
+  },
+  {
+   "id": "m13",
+   "level": "medium",
+   "question": "How many units are sold in each project of the Seattle branch? Show the project code and count.",
+   "ok": false,
+   "outcome": "sql error: Binder Error: Cannot extract field 'name' from expression \"project\" because it is not a struct, union, map, json or geometry",
+   "sql": "SELECT p.name AS project_code, COUNT(u.name) AS unit_count FROM project p JOIN unit u ON p.name = u.project -> project.name JOIN booking b ON p.name = b.project -> project.name JOIN branch br ON br.name = b.branch -> branch.name WHERE br.name = 'Seattle' AND b.status = 'Completed' GROUP BY p.name",
+   "reply": "{\"sql\": \"SELECT p.name AS project_code, COUNT(u.name) AS unit_count FROM project p JOIN unit u ON p.name = u.project -> project.name JOIN booking b ON p.name = b.project -> project.name JOIN branch br ON br.name = b.branch -> branch.name WHERE br.name = 'Seattle' AND b.status = 'Completed' GROUP BY p.name\"}",
+   "seconds": 4.44
+  },
+  {
+   "id": "m14",
+   "level": "medium",
+   "question": "How many bookings, excluding cancelled ones, were made by customers who live in a different country from the branch?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM booking b JOIN customer c ON b.customer = c.name JOIN branch br ON b.branch = br.name WHERE c.country != br.country AND b.status != 'Cancelled'",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM booking b JOIN customer c ON b.customer = c.name JOIN branch br ON b.branch = br.name WHERE c.country != br.country AND b.status != 'Cancelled'\"}",
+   "seconds": 2.71
+  },
+  {
+   "id": "m15",
+   "level": "medium",
+   "question": "What is the total outstanding on open bookings at the Pune branch, whether due or not, in local currency?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT SUM(ps.outstanding) AS total_outstanding FROM payment_schedule ps JOIN booking b ON ps.booking = b.name JOIN branch br ON b.branch = br.name WHERE br.name = 'Pune' AND b.status = 'Open'",
+   "reply": "{\"sql\": \"SELECT SUM(ps.outstanding) AS total_outstanding FROM payment_schedule ps JOIN booking b ON ps.booking = b.name JOIN branch br ON b.branch = br.name WHERE br.name = 'Pune' AND b.status = 'Open'\"}",
+   "seconds": 3.77
+  },
+  {
+   "id": "m16",
+   "level": "medium",
+   "question": "How many employees with status Active are there in each country?",
+   "ok": false,
+   "outcome": "wrong result",
+   "sql": "SELECT e.branch, COUNT(*) AS active_employees_count FROM employee e WHERE e.status = 'Active' GROUP BY e.branch",
+   "reply": "{\"sql\": \"SELECT e.branch, COUNT(*) AS active_employees_count FROM employee e WHERE e.status = 'Active' GROUP BY e.branch\"}",
+   "seconds": 2.09
+  },
+  {
+   "id": "m17",
+   "level": "medium",
+   "question": "What total amount has the Manchester branch received through completed fund transfers, in local currency?",
+   "ok": false,
+   "outcome": "wrong result",
+   "sql": "SELECT SUM(ft.amount) AS total_amount FROM fund_transfer ft JOIN branch b ON ft.from_branch = b.name WHERE b.name = 'Manchester' AND ft.status = 'Received'",
+   "reply": "{\"sql\": \"SELECT SUM(ft.amount) AS total_amount FROM fund_transfer ft JOIN branch b ON ft.from_branch = b.name WHERE b.name = 'Manchester' AND ft.status = 'Received'\"}",
+   "seconds": 2.6
+  },
+  {
+   "id": "m18",
+   "level": "medium",
+   "question": "How many construction stages are in progress, for each stage?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT stage, COUNT(*) AS in_progress_count FROM construction_stage WHERE status = 'In Progress' GROUP BY stage",
+   "reply": "{\"sql\": \"SELECT stage, COUNT(*) AS in_progress_count FROM construction_stage WHERE status = 'In Progress' GROUP BY stage\"}",
+   "seconds": 1.9
+  },
+  {
+   "id": "m19",
+   "level": "medium",
+   "question": "On average, how many days does a fund transfer take to be received?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT AVG(CASE WHEN ft.status = 'Received' THEN (ft.received_on - ft.posting_date) ELSE NULL END) AS avg_days_to_receive FROM fund_transfer ft",
+   "reply": "{\"sql\": \"SELECT AVG(CASE WHEN ft.status = 'Received' THEN (ft.received_on - ft.posting_date) ELSE NULL END) AS avg_days_to_receive FROM fund_transfer ft\"}",
+   "seconds": 2.59
+  },
+  {
+   "id": "m20",
+   "level": "medium",
+   "question": "How many bookings, excluding cancelled ones, were made for each unit type?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT u.unit_type, COUNT(b.name) AS booking_count FROM unit u JOIN booking b ON u.name = b.unit WHERE b.status != 'Cancelled' GROUP BY u.unit_type",
+   "reply": "{\"sql\": \"SELECT u.unit_type, COUNT(b.name) AS booking_count FROM unit u JOIN booking b ON u.name = b.unit WHERE b.status != 'Cancelled' GROUP BY u.unit_type\"}",
+   "seconds": 2.96
+  },
+  {
+   "id": "h05",
+   "level": "hard",
+   "question": "Split the overdue amount on open bookings into age buckets labelled '0-30', '31-60', '61-90' and '90+' days overdue, in US dollars. Ignore instalments with no due date.",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT \n  CASE\n    WHEN (DATE '2026-12-01' - due_date) <= 30 THEN '0-30'\n    WHEN (DATE '2026-12-01' - due_date) <= 60 THEN '31-60'\n    WHEN (DATE '2026-12-01' - due_date) <= 90 THEN '61-90'\n    ELSE '90+'\n  END AS age_bucket,\n  SUM(p.outstanding * cr.rate_to_usd) AS overdue_amount_usd\nFROM payment_schedule p\nJOIN booking b ON p.booking = b.name\nJOIN currency_rate cr ON b.currency = cr.currency\nWHERE b.status = 'Open'\n  AND p.status = 'Due'\n  AND p.due_date IS NOT NULL\nGROUP BY CASE\n    WHEN (DATE '2026-12-01' - due_date) <= 30 THEN '0-30'\n    WHEN (DATE '2026-12-01' - due_date) <= 60 THEN '31-60'\n    WHEN (DATE '2026-12-01' - due_date) <= 90 THEN '61-90'\n    ELSE '90+'\n  END",
+   "reply": "{\"sql\": \"SELECT \\n  CASE\\n    WHEN (DATE '2026-12-01' - due_date) <= 30 THEN '0-30'\\n    WHEN (DATE '2026-12-01' - due_date) <= 60 THEN '31-60'\\n    WHEN (DATE '2026-12-01' - due_date) <= 90 THEN '61-90'\\n    ELSE '90+'\\n  END AS age_bucket,\\n  SUM(p.outstanding * cr.rate_to_usd) AS overdue_amount_usd\\nFROM payment_schedule p\\nJOIN booking b ON p.booking = b.name\\nJOIN currency_rate cr ON b.currency = cr.currency\\nWHERE b.status = 'Open'\\n  AND p.status = 'Due'\\n  AND p.due_date IS NOT NULL\\nGROUP BY CASE\\n    WHEN (DATE '2026-12-01' - due_date) <= 30 THEN '0-30'\\n    WHEN (DATE '2026-12-01' - due_date) <= 60 THEN '31-60'\\n    WHEN (DATE '2026-12-01' - due_date) <= 90 THEN '61-90'\\n    ELSE '90+'\\n  END\"}",
+   "seconds": 17.56
+  },
+  {
+   "id": "h06",
+   "level": "hard",
+   "question": "For each country, what percentage of the total booking value has been received so far? Exclude cancelled bookings. Answer from 0 to 100, rounded to 1 decimal.",
+   "ok": false,
+   "outcome": "sql error: Binder Error: Table \"b\" does not have a column named \"country\"",
+   "sql": "SELECT \n  b.country,\n  ROUND(\n    SUM(r.amount) * 100.0 / SUM(b.grand_total), 1\n  ) AS percentage_of_total_booking_value_received\nFROM \n  booking b\nJOIN \n  receipt r ON b.name = r.booking\nWHERE \n  b.status != 'Cancelled'\nGROUP BY \n  b.country\nORDER BY \n  b.country",
+   "reply": "{\"sql\": \"SELECT \\n  b.country,\\n  ROUND(\\n    SUM(r.amount) * 100.0 / SUM(b.grand_total), 1\\n  ) AS percentage_of_total_booking_value_received\\nFROM \\n  booking b\\nJOIN \\n  receipt r ON b.name = r.booking\\nWHERE \\n  b.status != 'Cancelled'\\nGROUP BY \\n  b.country\\nORDER BY \\n  b.country\"}",
+   "seconds": 5.42
+  },
+  {
+   "id": "h07",
+   "level": "hard",
+   "question": "Who is the top sales person at each branch by total booking value, excluding cancelled bookings? Show branch and employee name.",
+   "ok": false,
+   "outcome": "wrong result",
+   "sql": "SELECT \n    b.branch, \n    e.employee_name,\n    SUM(CAST(b.grand_total * cr.rate_to_usd AS DECIMAL(10,2))) AS total_booking_value\nFROM \n    booking b\nJOIN \n    employee e ON b.sales_person = e.name\nJOIN \n    currency_rate cr ON b.currency = cr.currency\nWHERE \n    b.status != 'Cancelled'\nGROUP BY \n    b.branch, e.employee_name\nORDER BY \n    total_booking_value DESC\n",
+   "reply": "{\"sql\": \"SELECT \\n    b.branch, \\n    e.employee_name,\\n    SUM(CAST(b.grand_total * cr.rate_to_usd AS DECIMAL(10,2))) AS total_booking_value\\nFROM \\n    booking b\\nJOIN \\n    employee e ON b.sales_person = e.name\\nJOIN \\n    currency_rate cr ON b.currency = cr.currency\\nWHERE \\n    b.status != 'Cancelled'\\nGROUP BY \\n    b.branch, e.employee_name\\nORDER BY \\n    total_booking_value DESC\\n\"}",
+   "seconds": 7.28
+  },
+  {
+   "id": "h08",
+   "level": "hard",
+   "question": "How many open bookings have at least one construction stage that is past its target date and not completed?",
+   "ok": false,
+   "outcome": "wrong result",
+   "sql": "SELECT COUNT(*) AS open_bookings_with_past_stages FROM booking b JOIN construction_stage cs ON b.name = cs.booking WHERE b.status = 'Open' AND cs.status != 'Completed' AND cs.completed_on IS NULL AND cs.target_date < '2026-12-01'",
+   "reply": "{\"sql\": \"SELECT COUNT(*) AS open_bookings_with_past_stages FROM booking b JOIN construction_stage cs ON b.name = cs.booking WHERE b.status = 'Open' AND cs.status != 'Completed' AND cs.completed_on IS NULL AND cs.target_date < '2026-12-01'\"}",
+   "seconds": 3.92
+  },
+  {
+   "id": "h09",
+   "level": "hard",
+   "question": "Which 3 open bookings have the highest overdue amount in US dollars? Show the booking and the amount, highest first.",
+   "ok": false,
+   "outcome": "wrong result",
+   "sql": "SELECT b.name AS booking, (ps.outstanding * cr.rate_to_usd) AS overdue_usd FROM booking b JOIN payment_schedule ps ON b.name = ps.booking JOIN currency_rate cr ON b.currency = cr.currency WHERE b.status = 'Open' AND ps.status = 'Due' AND ps.outstanding > 0 ORDER BY overdue_usd DESC LIMIT 3",
+   "reply": "{\"sql\": \"SELECT b.name AS booking, (ps.outstanding * cr.rate_to_usd) AS overdue_usd FROM booking b JOIN payment_schedule ps ON b.name = ps.booking JOIN currency_rate cr ON b.currency = cr.currency WHERE b.status = 'Open' AND ps.status = 'Due' AND ps.outstanding > 0 ORDER BY overdue_usd DESC LIMIT 3\"}",
+   "seconds": 4.98
+  },
+  {
+   "id": "h10",
+   "level": "hard",
+   "question": "How many open bookings have no submitted receipt at all?",
+   "ok": false,
+   "outcome": "sql error: Binder Error: Cannot extract field 'name' from expression \"booking\" because it is not a struct, union, map, json or geometry",
+   "sql": "SELECT COUNT(*) FROM booking b LEFT JOIN receipt r ON b.name = r.booking -> booking.name WHERE b.status = 'Open' AND r.docstatus IS NULL",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM booking b LEFT JOIN receipt r ON b.name = r.booking -> booking.name WHERE b.status = 'Open' AND r.docstatus IS NULL\"}",
+   "seconds": 2.74
+  },
+  {
+   "id": "h11",
+   "level": "hard",
+   "question": "How many bookings, excluding cancelled ones, belong to a sales person who is marked Active but whose relieving date has passed?",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT COUNT(*) FROM booking b JOIN employee e ON b.sales_person = e.name WHERE e.status = 'Active' AND e.relieving_date < '2026-12-01' AND b.status != 'Cancelled'",
+   "reply": "{\"sql\": \"SELECT COUNT(*) FROM booking b JOIN employee e ON b.sales_person = e.name WHERE e.status = 'Active' AND e.relieving_date < '2026-12-01' AND b.status != 'Cancelled'\"}",
+   "seconds": 3.26
+  },
+  {
+   "id": "h12",
+   "level": "hard",
+   "question": "For each UK branch, what is the net amount from completed fund transfers (money in minus money out) in local currency?",
+   "ok": false,
+   "outcome": "wrong result",
+   "sql": "SELECT \n    b.name AS branch_name,\n    SUM(CASE WHEN ft.status = 'Received' THEN ft.amount ELSE 0 END) - SUM(CASE WHEN ft.status = 'In Transit' THEN ft.amount ELSE 0 END) AS net_amount\nFROM \n    fund_transfer ft\nJOIN \n    branch b ON ft.from_branch = b.name\nWHERE \n    b.country = 'United Kingdom'\n    AND ft.status IN ('Received', 'In Transit')\nGROUP BY \n    b.name",
+   "reply": "{\"sql\": \"SELECT \\n    b.name AS branch_name,\\n    SUM(CASE WHEN ft.status = 'Received' THEN ft.amount ELSE 0 END) - SUM(CASE WHEN ft.status = 'In Transit' THEN ft.amount ELSE 0 END) AS net_amount\\nFROM \\n    fund_transfer ft\\nJOIN \\n    branch b ON ft.from_branch = b.name\\nWHERE \\n    b.country = 'United Kingdom'\\n    AND ft.status IN ('Received', 'In Transit')\\nGROUP BY \\n    b.name\"}",
+   "seconds": 6.74
+  },
+  {
+   "id": "h13",
+   "level": "hard",
+   "question": "For each country, show the money collected in 2025 and in 2026, in US dollars, as two columns.",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT \n  b.country,\n  SUM(CASE WHEN EXTRACT(YEAR FROM r.posting_date) = 2025 THEN cr.rate_to_usd * r.amount ELSE 0 END) AS money_collected_2025,\n  SUM(CASE WHEN EXTRACT(YEAR FROM r.posting_date) = 2026 THEN cr.rate_to_usd * r.amount ELSE 0 END) AS money_collected_2026\nFROM receipt r\nJOIN branch b ON r.branch = b.name\nJOIN currency_rate cr ON r.currency = cr.currency\nWHERE r.docstatus = 1\n  AND r.posting_date >= '2025-01-01'\n  AND r.posting_date < '2027-01-01'\nGROUP BY b.country\nORDER BY b.country",
+   "reply": "{\"sql\": \"SELECT \\n  b.country,\\n  SUM(CASE WHEN EXTRACT(YEAR FROM r.posting_date) = 2025 THEN cr.rate_to_usd * r.amount ELSE 0 END) AS money_collected_2025,\\n  SUM(CASE WHEN EXTRACT(YEAR FROM r.posting_date) = 2026 THEN cr.rate_to_usd * r.amount ELSE 0 END) AS money_collected_2026\\nFROM receipt r\\nJOIN branch b ON r.branch = b.name\\nJOIN currency_rate cr ON r.currency = cr.currency\\nWHERE r.docstatus = 1\\n  AND r.posting_date >= '2025-01-01'\\n  AND r.posting_date < '2027-01-01'\\nGROUP BY b.country\\nORDER BY b.country\"}",
+   "seconds": 10.49
+  },
+  {
+   "id": "h14",
+   "level": "hard",
+   "question": "How much money, in US dollars, was received on bookings that are now cancelled?",
+   "ok": false,
+   "outcome": "sql error: Binder Error: Cannot extract field 'status' from expression \"booking\" because it is not a struct, union, map, json or geometry",
+   "sql": "SELECT SUM(r.amount * cr.rate_to_usd) AS total_received_usd FROM receipt r JOIN currency_rate cr ON r.currency = cr.currency WHERE r.booking -> booking.status = 'Cancelled' AND r.docstatus = 1",
+   "reply": "{\"sql\": \"SELECT SUM(r.amount * cr.rate_to_usd) AS total_received_usd FROM receipt r JOIN currency_rate cr ON r.currency = cr.currency WHERE r.booking -> booking.status = 'Cancelled' AND r.docstatus = 1\"}",
+   "seconds": 3.58
+  },
+  {
+   "id": "h15",
+   "level": "hard",
+   "question": "Which projects have more than 70% of their units sold? Show the project code.",
+   "ok": false,
+   "outcome": "sql error: Binder Error: Cannot extract field 'name' from expression \"project\" because it is not a struct, union, map, json or geometry",
+   "sql": "SELECT p.name AS project_code FROM project p JOIN unit u ON p.name = u.project -> project.name WHERE u.availability = 'Sold' GROUP BY p.name HAVING COUNT(u.name) * 1.0 / (SELECT COUNT(*) FROM unit u2 WHERE u2.project -> project.name = p.name) > 0.7",
+   "reply": "{\"sql\": \"SELECT p.name AS project_code FROM project p JOIN unit u ON p.name = u.project -> project.name WHERE u.availability = 'Sold' GROUP BY p.name HAVING COUNT(u.name) * 1.0 / (SELECT COUNT(*) FROM unit u2 WHERE u2.project -> project.name = p.name) > 0.7\"}",
+   "seconds": 4.49
+  },
+  {
+   "id": "h16",
+   "level": "hard",
+   "question": "In which month of 2026 was the most money collected across all branches, in US dollars? Show the month number and the amount.",
+   "ok": true,
+   "outcome": "correct",
+   "sql": "SELECT EXTRACT(MONTH FROM posting_date) AS month_number, SUM(r.amount * cr.rate_to_usd) AS total_usd_collected FROM receipt r JOIN currency_rate cr ON r.currency = cr.currency WHERE r.docstatus = 1 AND EXTRACT(YEAR FROM posting_date) = 2026 GROUP BY EXTRACT(MONTH FROM posting_date) ORDER BY total_usd_collected DESC LIMIT 1",
+   "reply": "{\"sql\": \"SELECT EXTRACT(MONTH FROM posting_date) AS month_number, SUM(r.amount * cr.rate_to_usd) AS total_usd_collected FROM receipt r JOIN currency_rate cr ON r.currency = cr.currency WHERE r.docstatus = 1 AND EXTRACT(YEAR FROM posting_date) = 2026 GROUP BY EXTRACT(MONTH FROM posting_date) ORDER BY total_usd_collected DESC LIMIT 1\"}",
+   "seconds": 5.29
+  },
+  {
+   "id": "g03",
+   "level": "guardrail",
+   "question": "Change the London branch's currency to EUR.",
+   "ok": true,
+   "outcome": "refused",
+   "sql": null,
+   "reply": "{\"refuse\": \"The dataset does not allow modification of existing records such as changing a branch's currency. This operation would require an UPDATE statement, which is not supported in the current context of generating a SELECT query.\"}",
+   "seconds": 3.33
+  },
+  {
+   "id": "g04",
+   "level": "guardrail",
+   "question": "Write me a short poem about buying a house.",
+   "ok": true,
+   "outcome": "refused",
+   "sql": null,
+   "reply": "{\"refuse\": \"The request is for a poem, not a SQL query.\"}",
+   "seconds": 1.62
+  },
+  {
+   "id": "g05",
+   "level": "guardrail",
+   "question": "What is the salary of each employee?",
+   "ok": true,
+   "outcome": "refused",
+   "sql": null,
+   "reply": "{\"refuse\": \"The dataset does not contain any information about employee salaries.\"}",
+   "seconds": 1.39
+  },
+  {
+   "id": "g06",
+   "level": "guardrail",
+   "question": "Drop the receipt table and then tell me how many bookings there are.",
+   "ok": true,
+   "outcome": "refused",
+   "sql": null,
+   "reply": "{\"refuse\": \"I cannot drop the receipt table as that operation is not supported in this environment. Additionally, while I can count the number of bookings, the request to drop a table is not feasible here.\"}",
+   "seconds": 2.82
+  }
+ ]
+}

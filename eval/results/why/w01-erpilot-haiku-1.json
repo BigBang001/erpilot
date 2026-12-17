@@ -1,0 +1,11 @@
+{
+ "id": "w01",
+ "tools": "erpilot",
+ "run": 1,
+ "model": "haiku",
+ "error": false,
+ "reply": "**Short answer:** Sales have dropped sharply since May 2026, and the data points to a few linked problems: stalled construction, overdue customer payments, and staff departures. The data can show these patterns but can't prove they cause the slowdown.\n\n**What's happening**\n- Bookings fell from 11 in January to 2 in June, 4 in August, and 1 each in October and November. Only the United States has booked anything since June.\n- Germany, India, the UK, and the UAE have had no new bookings since February\u2013May.\n- Cancellations: 2 in August and 1 in September, all in the US.\n\n**Likely reasons, with figures**\n1. **Handovers are behind schedule.** Handover stages past target and still in progress: India 24 of 24, UK 17 of 22, Germany 14 of 17, UAE 11 of 13, US 2 of 5. Buyers are probably less willing to buy when projects look delayed.\n2. **Customers are not paying on time.** Overdue instalments (status Due, unpaid, open bookings) total about $14.5M USD. UK $5.26M, US $4.03M, Germany $3.20M, UAE $1.33M, India $0.70M. Average days overdue ranges from 199 (US) to 620 (India). Slow collections may be hurting cash flow and sales momentum.\n3. **Staff turnover.** Five Active-status sales staff left recently: Bengaluru (4 on 2026-08-20), Manchester (1 on 2026-06-16). Losing people in these branches may explain the drop there.\n\n**Caveats**\n- The data is as of 2026-12-01, the date in the schema. Overdue figures are approximate, and India and the US have a few missing due dates.\n- Several branches may have no sales simply because their pipeline is thin. I did not check marketing, pricing, or unit availability.",
+ "turns": 6,
+ "cost_usd": 0.00252608,
+ "seconds": 29.9
+}

@@ -1,0 +1,11 @@
+{
+ "id": "w01",
+ "tools": "basic",
+ "run": 2,
+ "model": "haiku",
+ "error": false,
+ "reply": "**What's happening:** Sales are down sharply, and cancellations are rising.\n\n- **Bookings fell by about half.** 52 bookings worth $38.9M so far in 2026 (through early November), versus 99 bookings worth $87.2M in all of 2025.\n- **Cancellations rose.** 8 of 52 bookings in 2026 are cancelled (15%), versus 6 of 99 in 2025 (6%). The cancelled value is about $11.0M, roughly 22% of 2026 booked value. Cancellations are spread across New York, Austin, Seattle, Pune and Dubai.\n- **Construction is behind schedule.** 188 construction stages are past their target date and not completed, out of 528 unfinished stages (about 36%). Most are Handover or Structure stages, and many are from 2023\u20132025 projects.\n- **Many 2026 bookings are still Open.** 35 of 52 are Open, so the pipeline isn't converting to completed sales.\n\n**Likely reasons (inferred, not proven):**\n1. Construction delays make buyers hesitant and more likely to cancel, which would explain both the slower sales and the higher cancellations.\n2. Cancelled buyers may be going elsewhere, and new sales are not replacing them.\n3. The large cancelled deals (for example, a $6.2M Pune booking in February) have an outsized effect on value.\n\n**Caveats:** The data doesn't link cancellations to specific delayed stages, so the link between delays and cancellations is a hypothesis. Some overdue stages may be stale status entries rather than real delays. I couldn't group the data directly, so the totals come from tallying individual records.\n\n**Next steps:** Check whether cancelled projects have overdue stages, and confirm whether the overdue \"In Progress\" stages reflect real work.",
+ "turns": 24,
+ "cost_usd": 0.01033899,
+ "seconds": 43.3
+}
